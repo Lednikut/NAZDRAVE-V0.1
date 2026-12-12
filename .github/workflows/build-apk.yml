@@ -17,16 +17,14 @@ jobs:
           unzip -o Nazdrave-v0.1.zip
           cp -a Nazdrave/. .
 
+      - name: Fix Kotlin MediaController
+        run: |
+          sed -i '/^import android.media.session.\*/a import android.media.session.MediaController' app/src/main/java/bg/nazdrave/MainActivity.kt
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Check Android SDK
-        run: |
-          echo "$ANDROID_HOME"
-          ls "$ANDROID_HOME/platforms"
-          ls "$ANDROID_HOME/build-tools"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
