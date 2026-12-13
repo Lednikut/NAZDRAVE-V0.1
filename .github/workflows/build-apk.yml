@@ -14,12 +14,8 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -o Nazdrave-v0.1.zip
+          unzip -o Nazdrave-v0.2.zip
           cp -a Nazdrave/. .
-
-      - name: Fix Kotlin MediaController
-        run: |
-          sed -i '/^import android.media.session.\*/a import android.media.session.MediaController' app/src/main/java/bg/nazdrave/MainActivity.kt
 
       - uses: actions/setup-java@v4
         with:
@@ -36,6 +32,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Nazdrave-APK
+          name: Nazdrave-v0.2-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
