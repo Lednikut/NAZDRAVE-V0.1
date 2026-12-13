@@ -14,7 +14,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -o Nazdrave-v0.2.zip
+          unzip -o Nazdrave-v0.3.zip
           cp -a Nazdrave/. .
 
       - uses: actions/setup-java@v4
@@ -32,6 +32,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Nazdrave-v0.2-APK
+          name: Nazdrave-v0.3-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
